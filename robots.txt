@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adel-gerges-urology.vercel.app/sitemap.xml
