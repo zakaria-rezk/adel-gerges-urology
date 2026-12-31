@@ -574,4 +574,3 @@ html[dir="ltr"] .spot__card{right:auto;left:6px}
 .quote{min-height:clamp(186px,17.5vw,214px)}
 
 .quotes__rail{user-select:none;-webkit-user-select:none}
-.quote__txt{user-select:text}
