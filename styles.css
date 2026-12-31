@@ -535,3 +535,43 @@ html[dir="ltr"] .spot__card{right:auto;left:6px}
   .hero__in{order:0}
   .hero__art{order:-1}
 }
+
+/* ---------- patient words : editorial rail ---------- */
+.quotes{background:var(--ivory);border-top:0;padding-block:clamp(72px,9vw,124px) clamp(48px,6vw,80px)}
+.quotes::before{content:"";position:absolute;inset-inline:0;top:-1px;height:clamp(40px,6vw,92px);background:var(--navy);clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none}
+.quotes__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(26px,3.4vw,44px)}
+.quotes__src{margin:0 0 6px;font-size:.82rem;color:var(--body);opacity:.9;max-width:34ch;line-height:1.7}
+.quotes__rail{display:flex;gap:clamp(14px,1.8vw,26px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:2px var(--pad) 20px;cursor:grab;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.quotes__rail::-webkit-scrollbar{display:none}
+.quotes__rail.is-drag{cursor:grabbing;scroll-snap-type:none}
+.quotes__rail:focus-visible{outline:2px solid var(--yellow-deep);outline-offset:-2px}
+.quote{position:relative;flex:0 0 auto;width:clamp(268px,31vw,400px);margin:0;scroll-snap-align:start;padding:clamp(30px,3.2vw,40px) clamp(22px,2.4vw,30px) clamp(20px,2.2vw,26px);background:var(--paper);border:1px solid var(--hair);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(26px,3.4vw,46px);min-height:clamp(196px,19vw,238px);transition:border-color .4s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
+.quote:hover{border-color:rgba(201,149,18,.5);transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(8,25,43,.55)}
+.quote::after{content:"";position:absolute;top:0;inset-inline-start:0;width:clamp(44px,5vw,72px);height:2px;background:var(--yellow)}
+.quote::before{content:"”";position:absolute;top:clamp(6px,1vw,12px);inset-inline-start:clamp(16px,2vw,24px);font-size:clamp(3.2rem,4.6vw,4.4rem);line-height:.7;color:var(--yellow);font-family:Georgia,"Times New Roman",serif;pointer-events:none}
+.quote__txt{margin:0;font-size:clamp(1.02rem,1.35vw,1.18rem);line-height:1.95;color:var(--ink);font-weight:500;text-wrap:pretty}
+.quote__by{display:flex;align-items:center;gap:11px;font-size:.82rem;color:var(--body)}
+.quote__ini{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,196,46,.18);border:1px solid rgba(201,149,18,.45);color:var(--yellow-deep);font-weight:700;font-size:.9rem}
+.quote__who{font-weight:600;color:var(--ink)}
+.quotes__foot{display:flex;align-items:center;gap:16px;margin-top:6px}
+.quotes__hint{font-size:.76rem;color:var(--body);opacity:.75;white-space:nowrap}
+.quotes__bar{position:relative;display:block;flex:1;height:1px;background:var(--hair);overflow:hidden}
+.quotes__bar i{position:absolute;inset-block:0;inset-inline-start:0;width:18%;background:var(--yellow-deep);transition:width .12s linear}
+@media (max-width:899px){
+  .quote{width:min(78vw,320px);min-height:0}
+  .quotes__head{gap:10px}
+  .quotes__src{font-size:.78rem;max-width:none}
+  .quotes__hint{display:none}
+}
+
+/* ---------- pass 7 : quotes polish ---------- */
+.journey::before{content:none}          /* the navy edge now belongs to the quotes band above */
+.quotes__head{flex-direction:column;align-items:flex-start;gap:0}
+.quotes__src{margin:10px 0 0;max-width:46ch}
+.quotes__rail{scroll-padding-inline:var(--pad)}
+
+.quote__txt{font-size:clamp(1.1rem,1.55vw,1.32rem);line-height:1.85}
+.quote{min-height:clamp(186px,17.5vw,214px)}
+
+.quotes__rail{user-select:none;-webkit-user-select:none}
+.quote__txt{user-select:text}

@@ -85,7 +85,7 @@
 
   /* ---------- reveal on scroll ---------- */
   var targets = document.querySelectorAll(
-    '.h2, .kicker, .lead, .muted, .fact, .svc__row, .why__item, .place, .acc__item, .portrait, .link, .note'
+    '.h2, .kicker, .lead, .muted, .fact, .svc__row, .why__item, .place, .acc__item, .portrait, .link, .note, .quote, .quotes__src'
   );
   Array.prototype.forEach.call(targets, function (el) { el.classList.add('rise'); });
   if ('IntersectionObserver' in window && !reduce) {

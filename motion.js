@@ -385,3 +385,44 @@
     }
   })();
 })();
+
+  /* =========================================================
+     5. PATIENT RAIL — drag, progress
+     ========================================================= */
+  (function rail() {
+    var el = document.querySelector('[data-rail]');
+    if (!el) return;
+    var bar = document.querySelector('[data-railbar]');
+    var rtl = document.documentElement.getAttribute('dir') !== 'ltr';
+
+    function upd() {
+      var max = el.scrollWidth - el.clientWidth;
+      var p = max > 0 ? Math.min(1, Math.abs(el.scrollLeft) / max) : 0;
+      if (bar) bar.style.width = (18 + 82 * p) + '%';
+    }
+    if (rtl && el.scrollLeft !== 0) el.scrollLeft = 0;
+    el.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+
+    var down = false, sx = 0, sl = 0;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      down = true; sx = e.clientX; sl = el.scrollLeft;
+      el.classList.add('is-drag');
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      el.scrollLeft = sl + (rtl ? dx : -dx);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+      el.addEventListener(t, function () { down = false; el.classList.remove('is-drag'); });
+    });
+    el.addEventListener('keydown', function (e) {
+      var step = Math.min(420, el.clientWidth * 0.8);
+      if (e.key === 'ArrowLeft') { el.scrollLeft += rtl ? step : -step; e.preventDefault(); }
+      if (e.key === 'ArrowRight') { el.scrollLeft += rtl ? -step : step; e.preventDefault(); }
+    });
+  })();
