@@ -31,6 +31,7 @@
 <div class="progress" aria-hidden="true"><span></span></div>
 <a class="skip" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
 <div class="cursor" aria-hidden="true"></div>
+<div class="cursorlight" aria-hidden="true"></div>
 
 <header class="header" id="header">
   <div class="shell header__in">
@@ -102,6 +103,12 @@
     <span class="scroll" aria-hidden="true"><i></i><span data-en="Scroll">اتفضل تحت</span></span>
   </div>
 
+  <div class="ecg" aria-hidden="true">
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+      <path class="ecg__path" d="M0 32H170l12-16 11 34 13-38 12 20H430l10-22 12 44 12-40 10 18H700l12-18 11 38 13-34 12 14H980l10-24 12 46 12-40 10 18H1200"/>
+    </svg>
+  </div>
+
   <div class="hero__art">
     <img class="hero__figure" src="assets/hero-doctor.webp"
          srcset="assets/hero-doctor@760.webp 760w, assets/hero-doctor.webp 1200w"
@@ -147,37 +154,68 @@
 
 <!-- ============ SERVICES ============ -->
 <section class="sec services" id="services">
-  <div class="shell services__in">
-    <div class="services__head">
-      <p class="kicker"><span class="kicker__line" aria-hidden="true"></span><span data-en="Services">الخدمات</span></p>
-      <h2 class="h2" data-en="What is assessed and treated">إيه اللي بيتشخص ويتعالج</h2>
-      <p class="muted" data-en="Every case starts with the history, the examination, and the tests that are actually needed. The plan is explained in plain Arabic before any decision.">كل حالة بتبدأ بالتاريخ المرضي، والفحص، والتحاليل اللي محتاجة فعلًا. والخطة بتتشرح بالعربي البسيط قبل أي قرار.</p>
-      <a class="link" href="tel:01554751258"><span data-en="Ask about your case">اسأل عن حالتك</span><i aria-hidden="true">←</i></a>
+  <div class="kidney" data-kidney>
+    <div class="kidney__pin" data-kidney-pin>
+      <canvas class="kidney__canvas" data-kidney-canvas aria-hidden="true"></canvas>
+      <div class="kidney__glow" aria-hidden="true"></div>
+      <div class="spots" data-spots aria-hidden="true">
+        <a class="spot" href="#svc-stones" data-i="0">
+          <span class="spot__dot"></span>
+          <span class="spot__label" data-en="Kidney &amp; urinary stones">حصوات الكلى</span>
+          <span class="spot__card" data-en="Assessment of the stone — size, position and the patient's condition decide the approach.">تقييم الحصوة: حجمها ومكانها وحالة المريض هما اللي بيحددوا الطريقة.</span>
+        </a>
+        <a class="spot" href="#svc-scopes" data-i="1">
+          <span class="spot__dot"></span>
+          <span class="spot__label" data-en="Endoscopic urology">المناظير</span>
+          <span class="spot__card" data-en="A thin scope reaches the urethra, bladder, ureter and kidney for diagnosis and treatment.">منظار رفيع بيوصل لمجرى البول والمثانة والحالب والكلى للتشخيص والعلاج.</span>
+        </a>
+        <a class="spot" href="#svc-prostate" data-i="2">
+          <span class="spot__dot"></span>
+          <span class="spot__label" data-en="Prostate">البروستاتا</span>
+          <span class="spot__card" data-en="Assessment of prostate symptoms, inflammation and benign enlargement.">تقييم أعراض البروستاتا والتهاباتها وتضخمها الحميد.</span>
+        </a>
+        <a class="spot" href="#svc-transplant" data-i="3">
+          <span class="spot__dot"></span>
+          <span class="spot__label" data-en="Kidney transplantation">زراعة الكلى</span>
+          <span class="spot__card" data-en="Evaluation and follow-up of transplant cases within a specialist team.">تقييم ومتابعة حالات زراعة الكلى داخل فريق طبي متخصص.</span>
+        </a>
+      </div>
+      <div class="shell kidney__in">
+        <div class="kidney__copy">
+          <p class="kicker kicker--light"><span class="kicker__line" aria-hidden="true"></span><span data-en="Services">الخدمات</span></p>
+          <h2 class="h2" data-en="What is assessed and treated">إيه اللي بيتشخص ويتعالج</h2>
+          <p class="muted" data-en="Every case starts with the history, the examination, and the tests that are actually needed. The plan is explained in plain Arabic before any decision.">كل حالة بتبدأ بالتاريخ المرضي، والفحص، والتحاليل اللي محتاجة فعلًا. والخطة بتتشرح بالعربي البسيط قبل أي قرار.</p>
+          <a class="link link--light" href="tel:01554751258"><span data-en="Ask about your case">اسأل عن حالتك</span><i aria-hidden="true">←</i></a>
+        </div>
+      </div>
     </div>
+  </div>
+
+  <div class="shell services__in">
 
     <ol class="svc">
-      <li class="svc__row">
+      <li class="svc__row" id="svc-stones">
         <span class="svc__no" aria-hidden="true">01</span>
         <div class="svc__body">
           <h3 data-en="Kidney &amp; urinary stones">حصوات الكلى والمسالك البولية</h3>
           <p data-en="Assessment of the stone — size, position and the patient's condition decide the approach: follow-up, endoscopy, or another procedure explained first.">تقييم الحصوة: حجمها ومكانها وحالة المريض هما اللي بيحددوا الطريقة — متابعة، أو مناظير، أو إجراء تاني يشرحه الطبيب الأول.</p>
         </div>
       </li>
-      <li class="svc__row">
+      <li class="svc__row" id="svc-scopes">
         <span class="svc__no" aria-hidden="true">02</span>
         <div class="svc__body">
           <h3 data-en="Endoscopic urology">مناظير المسالك البولية</h3>
           <p data-en="A thin scope reaches the urethra, bladder, ureter and kidney for diagnosis and treatment — in many cases without an external incision.">منظار رفيع بيوصل لمجرى البول والمثانة والحالب والكلى للتشخيص والعلاج، وفي حالات كتير من غير جرح خارجي.</p>
         </div>
       </li>
-      <li class="svc__row">
+      <li class="svc__row" id="svc-prostate">
         <span class="svc__no" aria-hidden="true">03</span>
         <div class="svc__body">
           <h3 data-en="Prostate">البروستاتا</h3>
           <p data-en="Assessment of prostate symptoms, inflammation and benign enlargement, with the examination and tests needed to set the right plan.">تقييم أعراض البروستاتا والتهاباتها وتضخمها الحميد، مع الفحص والتحاليل اللازمة لتحديد الخطة المناسبة.</p>
         </div>
       </li>
-      <li class="svc__row">
+      <li class="svc__row" id="svc-transplant">
         <span class="svc__no" aria-hidden="true">04</span>
         <div class="svc__body">
           <h3 data-en="Kidney transplantation">زراعة الكلى</h3>
@@ -237,28 +275,38 @@
   </div>
 </section>
 
-<!-- ============ PROCESS ============ -->
-<section class="sec process">
-  <div class="shell">
-    <p class="kicker"><span class="kicker__line" aria-hidden="true"></span><span data-en="How it works">كيف تبدأ</span></p>
-    <h2 class="h2" data-en="Three steps, no surprises">تلات خطوات، من غير مفاجآت</h2>
-    <ol class="steps">
-      <li>
-        <span class="steps__no" aria-hidden="true">01</span>
-        <h3 data-en="Call and book">اتصل واحجز</h3>
-        <p data-en="Call Shubra or Ezbet El-Nakhl on the number that suits you, and ask about the nearest appointment.">اتصل بعيادة شبرا أو عزبة النخل على الرقم اللي يناسبك، واسأل عن أقرب موعد.</p>
-      </li>
-      <li>
-        <span class="steps__no" aria-hidden="true">02</span>
-        <h3 data-en="Visit and assessment">زيارة وتقييم</h3>
-        <p data-en="The doctor takes the history, examines, and asks for the tests the case actually needs.">الطبيب يسمع التاريخ المرضي، ويفحص، ويطلب التحاليل والفحوصات اللي الحالة محتاجاها فعلًا.</p>
-      </li>
-      <li>
-        <span class="steps__no" aria-hidden="true">03</span>
-        <h3 data-en="A clear plan">خطة واضحة</h3>
-        <p data-en="The options are explained in plain Arabic before any decision, and the next step is set.">الخيارات بتتشرح بالعربي البسيط قبل أي قرار، وبتتحدد الخطوة اللي بعدها.</p>
-      </li>
-    </ol>
+<!-- ============ JOURNEY ============ -->
+<section class="sec journey" id="journey">
+  <div class="journey__pin" data-journey>
+    <div class="shell journey__head">
+      <p class="kicker kicker--light"><span class="kicker__line" aria-hidden="true"></span><span data-en="How it works">كيف تبدأ</span></p>
+      <h2 class="h2" data-en="Four steps, no surprises">أربع خطوات، من غير مفاجآت</h2>
+    </div>
+    <div class="journey__viewport">
+      <div class="journey__track" data-track>
+        <article class="jpanel">
+          <span class="jpanel__no" aria-hidden="true">01</span>
+          <h3 data-en="Symptoms">الأعراض</h3>
+          <p data-en="Every case starts with the history, the examination, and the tests that are actually needed.">كل حالة بتبدأ بالتاريخ المرضي، والفحص، والتحاليل اللي محتاجة فعلًا.</p>
+        </article>
+        <article class="jpanel">
+          <span class="jpanel__no" aria-hidden="true">02</span>
+          <h3 data-en="Assessment">التشخيص</h3>
+          <p data-en="Assessment of the case — the examination and the tests decide the approach: follow-up, endoscopy, or another procedure explained first.">تقييم الحالة: الفحص والتحاليل هما اللي بيحددوا الطريقة — متابعة، أو مناظير، أو إجراء تاني يشرحه الطبيب الأول.</p>
+        </article>
+        <article class="jpanel">
+          <span class="jpanel__no" aria-hidden="true">03</span>
+          <h3 data-en="Endoscopy">المنظار</h3>
+          <p data-en="A thin scope reaches the urethra, bladder, ureter and kidney for diagnosis and treatment — in many cases without an external incision.">منظار رفيع بيوصل لمجرى البول والمثانة والحالب والكلى للتشخيص والعلاج، وفي حالات كتير من غير جرح خارجي.</p>
+        </article>
+        <article class="jpanel">
+          <span class="jpanel__no" aria-hidden="true">04</span>
+          <h3 data-en="Follow-up">المتابعة</h3>
+          <p data-en="The options are explained in plain Arabic before any decision, and the next step is set.">الخيارات بتتشرح بالعربي البسيط قبل أي قرار، وبتتحدد الخطوة اللي بعدها.</p>
+        </article>
+      </div>
+    </div>
+    <div class="journey__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -432,11 +480,20 @@
   </div>
 </footer>
 
+<a class="bookpill" id="bookpill" href="#contact">
+  <span data-en="Book">احجز</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.2l1.6 4-2 1.4a12 12 0 0 0 5.7 5.7l1.4-2 4 1.6v2.2a2.1 2.1 0 0 1-2.3 2.1A16.5 16.5 0 0 1 4.5 5.8 2.1 2.1 0 0 1 6.6 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+</a>
+
 <div class="callbar">
   <a href="tel:01554751258"><span data-en="Shubra">شبرا</span><bdi dir="ltr">01554751258</bdi></a>
   <a href="tel:01550426146"><span data-en="Ezbet El-Nakhl">عزبة النخل</span><bdi dir="ltr">01550426146</bdi></a>
 </div>
 
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/three.min.js" defer></script>
 <script src="main.js" defer></script>
+<script src="motion.js" defer></script>
 </body>
 </html>

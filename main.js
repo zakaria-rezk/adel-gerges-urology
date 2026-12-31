@@ -85,7 +85,7 @@
 
   /* ---------- reveal on scroll ---------- */
   var targets = document.querySelectorAll(
-    '.h2, .kicker, .lead, .muted, .fact, .svc__row, .why__item, .steps li, .place, .acc__item, .portrait, .link, .note'
+    '.h2, .kicker, .lead, .muted, .fact, .svc__row, .why__item, .place, .acc__item, .portrait, .link, .note'
   );
   Array.prototype.forEach.call(targets, function (el) { el.classList.add('rise'); });
   if ('IntersectionObserver' in window && !reduce) {
@@ -118,24 +118,6 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { so.observe(s); });
-  }
-
-  /* ---------- hero parallax ---------- */
-  var art = document.querySelector('.hero__art');
-  var copy = document.querySelector('.hero__copy');
-  if (art && !reduce) {
-    var raf = null, last = 0;
-    window.addEventListener('scroll', function () {
-      var sy = window.scrollY;
-      if (sy > window.innerHeight * 1.15) return;
-      last = sy;
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        art.style.transform = 'translate3d(0,' + (last * 0.055).toFixed(1) + 'px,0)';
-        if (copy) copy.style.transform = 'translate3d(0,' + (last * 0.03).toFixed(1) + 'px,0)';
-        raf = null;
-      });
-    }, { passive: true });
   }
 
   /* ---------- cursor ---------- */

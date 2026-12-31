@@ -366,3 +366,172 @@ html[dir="ltr"] .cta__bg::after{background:linear-gradient(270deg,rgba(8,25,43,.
   .why__wrap .why__item{border-top:1px solid var(--hair-light);border-bottom:0;padding:22px 0 0}
   .why__wrap .why__item p{max-width:32ch}
 }
+
+/* ==========================================================================
+   creative layer — display type, 3D kidney stage, journey, micro-details
+   ========================================================================== */
+
+/* ---------- display type ---------- */
+.h2{font-size:clamp(2rem,4.8vw,4.5rem);line-height:1.05}
+.hero__title{font-size:clamp(2.8rem,7.6vw,6.2rem)}
+html.lang-en .h2,html.lang-en .hero__title{letter-spacing:-.02em}
+.hero__title .w{display:inline-block;will-change:transform}
+
+/* ---------- cursor light ---------- */
+.cursorlight{position:fixed;top:0;left:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .7s;background:radial-gradient(circle,rgba(255,196,46,.10),rgba(255,196,46,0) 62%);mix-blend-mode:screen}
+.cursorlight.on{opacity:1}
+
+/* ---------- hero ECG ---------- */
+.ecg{position:absolute;inset-inline:0;bottom:0;height:64px;pointer-events:none;opacity:.55;z-index:1}
+.ecg svg{width:100%;height:100%;display:block}
+.ecg__path{fill:none;stroke:var(--yellow);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:130 1600;animation:ecg 6.5s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:-1730}}
+
+/* ---------- kidney stage ---------- */
+.kidney{position:relative;background:var(--navy);color:#fff}
+.kidney::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:clamp(48px,7vw,110px);background:var(--paper);clip-path:polygon(0 100%,100% 100%,100% 0);z-index:5;pointer-events:none}
+.kidney__pin{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.kidney__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.kidney__glow{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(46% 46% at 26% 52%,rgba(255,196,46,.12),transparent 70%),radial-gradient(44% 44% at 74% 84%,rgba(37,99,168,.28),transparent 72%)}
+.kidney__in{position:relative;z-index:3;display:flex;justify-content:flex-start;pointer-events:none}
+.kidney__copy{max-width:30rem;pointer-events:auto}
+.kidney__copy .h2{color:#fff}
+.kidney__copy .muted{color:rgba(255,255,255,.62)}
+.link--light{color:#fff;border-bottom-color:rgba(255,255,255,.45)}
+
+.spots{position:absolute;inset:0;z-index:4;pointer-events:none}
+.spot{position:absolute;width:0;height:0;display:block;text-decoration:none;color:#fff;opacity:0;transition:opacity .6s}
+.spot.is-on{opacity:1}
+.spot__dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 7px rgba(255,196,46,.14),0 0 26px rgba(255,196,46,.7);pointer-events:auto}
+.spot__dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(255,196,46,.45);animation:spotping 3.4s ease-out infinite}
+@keyframes spotping{0%{transform:scale(.6);opacity:.9}70%{transform:scale(1.9);opacity:0}100%{opacity:0}}
+.spot__label{position:absolute;top:-17px;right:20px;white-space:nowrap;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(8,25,43,.74);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);pointer-events:auto;transition:border-color .35s,background .35s}
+html[dir="ltr"] .spot__label{right:auto;left:20px}
+.spot__card{position:absolute;top:22px;right:6px;width:min(250px,58vw);padding:12px 14px;border-radius:12px;background:rgba(8,25,43,.94);border:1px solid rgba(255,255,255,.16);font-size:.76rem;line-height:1.75;color:rgba(255,255,255,.84);opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .35s var(--ease);pointer-events:none}
+html[dir="ltr"] .spot__card{right:auto;left:6px}
+.spot:hover .spot__card,.spot:focus-visible .spot__card,.spot.is-open .spot__card{opacity:1;transform:none}
+.spot:hover .spot__label,.spot:focus-visible .spot__label{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+
+.kidney.no3d .spots{position:relative;inset:auto;display:flex;flex-wrap:wrap;gap:10px;padding:0 var(--pad) clamp(32px,5vw,56px);z-index:6}
+.kidney.no3d .spot{position:relative;width:auto;height:auto;opacity:1;display:flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(255,255,255,.2);border-radius:999px}
+.kidney.no3d .spot__dot{position:static}
+.kidney.no3d .spot__dot::after{display:none}
+.kidney.no3d .spot__label{position:static;background:none;border:0;padding:0}
+.kidney.no3d .spot__card{display:none}
+
+/* ---------- journey ---------- */
+.journey{position:relative;background:var(--ivory);color:var(--ink);overflow:hidden;padding-block:clamp(56px,7vw,104px)}
+.journey::before{content:"";position:absolute;inset-inline:0;top:-1px;height:clamp(48px,7vw,110px);background:var(--navy);clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none}
+.journey__pin{position:relative;z-index:1}
+.journey .h2{max-width:22ch}
+.journey__viewport{overflow:hidden;margin-top:clamp(26px,4vw,44px);padding-inline:var(--pad)}
+.journey__track{display:flex;gap:clamp(18px,2.6vw,36px);will-change:transform}
+.jpanel{flex:0 0 clamp(280px,42vw,620px);border-top:1px solid var(--hair);padding-top:20px;padding-bottom:8px}
+.jpanel__no{display:block;font-family:var(--font-en);font-size:clamp(2.6rem,6vw,5.4rem);font-weight:600;line-height:.86;color:transparent;-webkit-text-stroke:1px rgba(12,27,44,.32);margin-bottom:16px}
+.jpanel h3{font-size:clamp(1.25rem,2.3vw,1.9rem);font-weight:700;margin-bottom:10px}
+.jpanel p{margin:0;color:var(--body);font-size:.94rem;line-height:1.9;max-width:42ch}
+.journey__dots{display:flex;gap:8px;margin-top:clamp(22px,3vw,38px);padding-inline:var(--pad)}
+.journey__dots i{display:block;width:34px;height:2px;background:rgba(12,27,44,.16);transition:background .4s}
+.journey__dots i.on{background:var(--yellow-deep)}
+
+/* ---------- numerals ---------- */
+.svc__no{font-size:clamp(.9rem,1.5vw,1.45rem);letter-spacing:.04em;padding-top:.2em}
+.why__no{font-size:clamp(1rem,1.7vw,1.5rem)}
+@media (min-width:960px){.svc__row{grid-template-columns:clamp(56px,6vw,92px) 1fr}}
+
+/* ---------- sticky book pill ---------- */
+.bookpill{position:fixed;inset-inline-start:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:130;display:none;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:700;font-size:.86rem;text-decoration:none;box-shadow:0 18px 40px -20px rgba(0,0,0,.65);opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease),background .3s}
+.bookpill svg{width:16px;height:16px;flex:0 0 auto}
+.bookpill:hover{background:var(--yellow-2)}
+.bookpill.on{opacity:1;transform:none}
+.bookpill.pulse{animation:pillpulse 1.5s ease-out 2}
+@keyframes pillpulse{0%{box-shadow:0 0 0 0 rgba(255,196,46,.55),0 18px 40px -20px rgba(0,0,0,.65)}70%{box-shadow:0 0 0 24px rgba(255,196,46,0),0 18px 40px -20px rgba(0,0,0,.65)}100%{box-shadow:0 0 0 0 rgba(255,196,46,0),0 18px 40px -20px rgba(0,0,0,.65)}}
+@media (min-width:960px){.bookpill{display:inline-flex}}
+
+/* ---------- magnetic + row hovers ---------- */
+.mag{will-change:transform}
+.svc__row:hover{background:rgba(8,25,43,.035)}
+.place:hover,.acc__item:hover .acc__btn{color:inherit}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .ecg__path{animation:none;stroke-dasharray:none}
+  .bookpill{opacity:1;transform:none;animation:none}
+  .cursorlight{display:none}
+  .spot{opacity:1}
+  .spot__dot::after{animation:none;display:none}
+}
+
+/* ---------- small screens: journey becomes a vertical timeline ---------- */
+@media (max-width:899px){
+  .journey__viewport{overflow:visible;padding-inline:0}
+  .journey__track{flex-direction:column;gap:0}
+  .jpanel{flex:1 1 auto;padding-block:24px}
+  .jpanel__no{font-size:2.4rem;margin-bottom:8px}
+  .journey__dots{display:none}
+  .kidney{height:auto}
+  .kidney__pin{display:block;position:relative;min-height:auto;padding-block:clamp(48px,9vw,80px)}
+  .kidney__canvas{position:relative;height:min(74vw,420px);width:100%;inset:auto}
+  .kidney__in{padding-top:0}
+  .spots{position:absolute;inset:auto 0 0 0;height:min(74vw,420px)}
+}
+
+/* kidney stage holds while the organ turns (wide screens) */
+@media (min-width:900px){
+  .kidney{height:250vh}
+  .kidney__pin{position:sticky;top:0;height:100svh;min-height:100svh}
+}
+
+/* ---------- pass 2: stage + journey composition fixes ---------- */
+.kidney__copy .h2{font-size:clamp(1.9rem,3.5vw,3.3rem)}
+@media (min-width:900px){
+  .kidney__in{align-items:center}
+  .journey__pin{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(96px,13vh,140px) clamp(36px,7vh,72px)}
+  .journey__viewport{display:flex;align-items:center;flex:1}
+  .jpanel{min-height:min(42vh,320px)}
+  .journey__dots{justify-content:center}
+}
+
+/* ---------- pass 3 ---------- */
+.hero__title{font-size:clamp(2.5rem,5.4vw,4.8rem)}
+.hero__title .line__in{white-space:nowrap}
+.jpanel{min-height:min(52vh,420px)}
+
+/* ---------- pass 4 ---------- */
+.jpanel{display:flex;flex-direction:column}
+.jpanel__no{font-size:clamp(3rem,7vw,6.2rem)}
+.jpanel p{margin-top:auto;padding-top:20px;border-top:1px solid var(--hair);max-width:34ch}
+@media (max-width:899px){
+  .jpanel p{margin-top:16px;padding-top:14px;border-top:0}
+}
+
+/* ---------- pass 5 : phone tuning + active step ---------- */
+.jpanel.is-active{border-top-color:var(--yellow)}
+.jpanel.is-active .jpanel__no{color:var(--yellow);-webkit-text-stroke-color:var(--yellow)}
+@media (max-width:899px){
+  .spots{display:none}
+  .kidney__canvas{height:min(64vw,320px)}
+  .kidney__pin{padding-block:clamp(36px,8vw,60px)}
+  .journey__pin{min-height:auto;padding-block:clamp(44px,9vw,68px)}
+  .journey__dots{display:none}
+  .jpanel{min-height:0;padding-block:26px}
+  .jpanel p{margin-top:12px;padding-top:0;border-top:0;max-width:none}
+  .jpanel__no{font-size:2.5rem;margin-bottom:8px}
+}
+
+/* ---------- pass 6 : phone hero puts the figure first ---------- */
+@media (max-width:899px){
+  .hero{padding-block:80px 0;min-height:auto}
+  .hero__in{display:flex;flex-direction:column;gap:20px}
+  .hero__art{order:-1;position:relative;inset:auto;width:104%;margin:0 -2% -6px;justify-content:center}
+  .hero__figure{width:auto;max-width:100%;max-height:42svh;margin-inline:auto}
+  .hero__art::after{height:24%;background:linear-gradient(180deg,rgba(8,25,43,0),rgba(8,25,43,.55) 55%,var(--navy))}
+  .hero__art::before{inset:auto 0 0 0;height:60%}
+  .scroll{display:none}
+}
+
+@media (max-width:899px){
+  .hero{display:flex;flex-direction:column}
+  .hero__in{order:0}
+  .hero__art{order:-1}
+}
